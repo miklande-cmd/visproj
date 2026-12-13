@@ -1,5 +1,5 @@
 # Vista+ (application téléphone)
 
-Vision entretien CGP r36, habillage neutre, installable (PWA) et utilisable hors connexion.
-Aucun barème de rémunération dans ce dépôt : il se charge en local dans l'appli, à chaque usage.
-Mise à jour : remplacer index.html par la nouvelle version et changer VERSION dans sw.js.
+Vision entretien CGP r37, habillage neutre, installable (PWA) et utilisable hors connexion.
+Aucun barème de rémunération ni aucun up front dans ce dépôt : le barème se charge en local dans l'appli, à chaque usage ; les up front des structurés restent dans les fichiers conseiller du kit.
+Mise à jour : dans le kit, `python3 build_suite.py app_template.html` produit le dossier `depot/` (index.html, sw.js avec sa version, manifeste, icônes) ; copier son contenu à la racine du dépôt.
