@@ -2,6 +2,23 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
+<script>(function(){var K="vista-theme",R=document.documentElement,M=["light","dark","auto"],L={light:"\u2600",dark:"\u263E",auto:"A"},T={light:"Clair",dark:"Sombre",auto:"Auto (comme le t\u00e9l\u00e9phone)"};
+function g(){try{var v=localStorage.getItem(K);return M.indexOf(v)>=0?v:"light"}catch(e){return"light"}}
+var O=new WeakMap(),Y="(min-width: 0px)",N="(max-width: 0px)";
+function fr(rs,m){for(var i=0;i<rs.length;i++){var r=rs[i];if(r.media&&r.cssRules){var o=O.get(r);if(o===undefined){o=r.media.mediaText;O.set(r,o)}
+if(/prefers-color-scheme/.test(o)){var t=m==="auto"?o:o.replace(/\(\s*prefers-color-scheme\s*:\s*dark\s*\)/g,m==="dark"?Y:N).replace(/\(\s*prefers-color-scheme\s*:\s*light\s*\)/g,m==="light"?Y:N);if(r.media.mediaText!==t)r.media.mediaText=t}}
+if(r.cssRules)fr(r.cssRules,m)}}
+function fx(d,m){for(var i=0;i<d.styleSheets.length;i++){try{fr(d.styleSheets[i].cssRules,m)}catch(e){}}}
+function ap(m){if(m==="auto")R.removeAttribute("data-theme");else R.setAttribute("data-theme",m);var dk=m==="dark"||(m==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches);
+document.querySelectorAll('meta[name="theme-color"]').forEach(function(x){x.removeAttribute("media");x.setAttribute("content",dk?"#0C1618":"#F2F4F1")});
+fx(document,m);document.querySelectorAll("iframe").forEach(function(f){try{f.contentDocument&&fx(f.contentDocument,m)}catch(e){}});
+var b=document.getElementById("vthm");if(b){b.textContent=L[m];b.title=b.ariaLabel="Affichage : "+T[m]+" (toucher pour changer)";b.dataset.dk=dk?1:0}}
+ap(g());
+document.addEventListener("DOMContentLoaded",function(){var b=document.createElement("button");b.id="vthm";b.type="button";
+b.onclick=function(){var m=M[(M.indexOf(g())+1)%3];try{localStorage.setItem(K,m)}catch(e){}ap(m)};document.body.appendChild(b);ap(g());
+new MutationObserver(function(){var n=0;document.querySelectorAll("iframe").forEach(function(f){if(!f.dataset.vt){n=1;f.dataset.vt=1;f.addEventListener("load",function(){ap(g())})}});if(n)ap(g())}).observe(document.documentElement,{childList:true,subtree:true});
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change",function(){ap(g())})});})();</script>
+<style>#vthm{position:fixed;left:8px;bottom:calc(66px + env(safe-area-inset-bottom));z-index:2147483647;width:38px;height:38px;border-radius:50%;border:1px solid rgba(128,128,128,.45);font:600 17px/1 system-ui,sans-serif;cursor:pointer;opacity:.8;box-shadow:0 1px 4px rgba(0,0,0,.25);background:#fff;color:#0C1618;padding:0}#vthm[data-dk="1"]{background:#1d2a2d;color:#F2F4F1}</style>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Vista+</title>
 <meta name="robots" content="noindex, nofollow, noarchive">
