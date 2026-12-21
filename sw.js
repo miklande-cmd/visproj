@@ -1,5 +1,5 @@
 // Vista+ : fonctionne hors connexion. Changer VERSION à chaque mise à jour du kit.
-const VERSION = "vista-r39-1";
+const VERSION = "vista-r40-1";
 const FILES = ["./", "index.html", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "icons/maskable-512.png", "icons/apple-touch-icon.png"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
