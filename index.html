@@ -18,7 +18,7 @@ var P=document.getElementById("vaffp");if(P){P.dataset.dk=dk?1:0;P.querySelector
 var KZ="vista-taille",Z={n:1,g:1.15,tg:1.3},ZT={n:"Normale",g:"Grande",tg:"Tr\u00e8s grande"};
 function gz(){try{var v=localStorage.getItem(KZ);return Z[v]?v:"n"}catch(e){return"n"}}
 function co(){return matchMedia("(pointer:coarse)").matches}
-function az(){var mt=document.querySelector('meta[name="viewport"]');if(!mt)return;var k=co()?gz():"n",w=Math.round((screen.width||innerWidth)/Z[k]);
+function az(){var mt=document.querySelector('meta[name="viewport"]');if(!mt)return;var k=co()?gz():"n",W=screen.width||innerWidth,w=Math.max(Math.round(W/Z[k]),W>=701?701:Math.min(W,360));
 var c=k==="n"?"width=device-width, initial-scale=1, viewport-fit=cover":"width="+w+", viewport-fit=cover";if(mt.getAttribute("content")!==c)mt.setAttribute("content",c);
 var P=document.getElementById("vaffp");if(P)P.querySelectorAll("[data-z]").forEach(function(x){x.setAttribute("aria-pressed",x.dataset.z===k)})}
 function panel(){var P=document.getElementById("vaffp");if(P){P.hidden=!P.hidden;return}
@@ -30,20 +30,21 @@ P.addEventListener("click",function(e){var x=e.target.closest("button");if(!x)re
 else if(x.dataset.z){try{localStorage.setItem(KZ,x.dataset.z)}catch(er){}az()}else P.hidden=true});
 document.body.appendChild(P);ap(g());az()}
 window.vistaAffichage=panel;
-/* dans l'appli (plus de 700 px de large) : bouton \u00ab Aa \u00bb dans le bandeau, \u00e0 la place de l'onglet coll\u00e9 au bord (zone du geste Retour d'Android) */
-function inj(f){try{var d=f.contentDocument;if(!d)return;var h=d.querySelector(".hbtns");if(!h||d.getElementById("vaff"))return;
-var x=d.createElement("button");x.id="vaff";x.type="button";x.className="dossbtn";x.textContent="Aa";x.title="Affichage : th\u00e8me et taille du texte";x.setAttribute("aria-haspopup","dialog");
-x.addEventListener("click",function(){panel()});h.insertBefore(x,h.firstChild);
-var st=d.createElement("style");st.textContent="@media (max-width:700px){#vaff{display:none}}#vaff{font-weight:600;min-width:44px}";d.head.appendChild(st);
+/* r42-2 : dans l'appli, bouton \u00ab Aa \u00bb au bout de la barre d'onglets, toujours visible et \u00e0 toutes les tailles, \u00e0 la place de l'onglet coll\u00e9 au bord (zone du geste Retour d'Android) */
+function inj(f){try{var d=f.contentDocument;if(!d)return;var h=d.getElementById("tabs");if(!h)return;var x=d.getElementById("vaff");
+if(!x){x=d.createElement("button");x.id="vaff";x.type="button";x.textContent="Aa";x.title="Affichage : th\u00e8me et taille du texte";x.setAttribute("aria-haspopup","dialog");x.setAttribute("aria-label","Affichage : th\u00e8me et taille du texte");
+x.addEventListener("click",function(e){e.stopPropagation();panel()});
+var st=d.createElement("style");st.textContent="nav.tabs #vaff{flex:0 0 auto;min-width:48px;font-weight:700;letter-spacing:0;border:1px solid color-mix(in srgb,var(--band-ink) 30%,transparent);margin-left:6px}@media (max-width:700px){nav.tabs #vaff{min-width:42px;margin-left:2px;padding-left:4px;padding-right:4px}}@media print{#vaff{display:none!important}}";d.head.appendChild(st)}
+if(h.lastElementChild!==x)h.appendChild(x);
 var b=document.getElementById("vthm");if(b)b.classList.add("inj")}catch(e){}}
 ap(g());
 document.addEventListener("DOMContentLoaded",function(){var b=document.createElement("button");b.id="vthm";b.type="button";
 b.onclick=function(){panel()};document.body.appendChild(b);ap(g());az();
-addEventListener("orientationchange",function(){setTimeout(az,250)});if(screen.orientation)screen.orientation.addEventListener("change",function(){setTimeout(az,250)});
+addEventListener("orientationchange",function(){setTimeout(az,250)});var sw0=screen.width;addEventListener("resize",function(){if(screen.width!==sw0){sw0=screen.width;setTimeout(az,100)}});if(screen.orientation)screen.orientation.addEventListener("change",function(){setTimeout(az,250)});
 new MutationObserver(function(){var n=0;document.querySelectorAll("iframe").forEach(function(f){if(!f.dataset.vt){n=1;f.dataset.vt=1;f.addEventListener("load",function(){ap(g());inj(f);var t=0,iv=setInterval(function(){inj(f);if(++t>20)clearInterval(iv)},250)})}});if(n)ap(g())}).observe(document.documentElement,{childList:true,subtree:true});
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change",function(){ap(g())})});})();</script>
 <style>#vthm{position:fixed;left:0;bottom:calc(66px + env(safe-area-inset-bottom));z-index:2147483647;width:18px;height:44px;border-radius:0 22px 22px 0;border:1px solid rgba(128,128,128,.45);border-left:0;font:600 13px/1 system-ui,sans-serif;text-align:left;padding-left:2px!important;cursor:pointer;opacity:.8;box-shadow:0 1px 4px rgba(0,0,0,.25);background:#fff;color:#0C1618;padding:0}#vthm[data-dk="1"]{background:#1d2a2d;color:#F2F4F1}
-@media (min-width:701px){#vthm.inj{display:none}}
+#vthm.inj{display:none}
 #vaffp{position:fixed;top:calc(12px + env(safe-area-inset-top));right:calc(12px + env(safe-area-inset-right));z-index:2147483647;width:min(320px,calc(100vw - 24px));background:#fff;color:#0C1618;border:1px solid rgba(128,128,128,.45);border-radius:14px;box-shadow:0 12px 36px rgba(0,0,0,.28);padding:12px 14px;font:14px/1.3 system-ui,sans-serif}
 #vaffp[hidden]{display:none}#vaffp[data-dk="1"]{background:#1d2a2d;color:#F2F4F1}
 #vaffp .vh{margin:4px 0 6px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.7;font-weight:600}
@@ -116,6 +117,11 @@ choose('replace');   // version bêta et Vision entretien CGP (r20) : on choisit
 })();
 </script>
 <script>{const R=document.documentElement;const put=()=>{const f=document.getElementById("lapp");if(!f)return;try{const d=f.contentDocument&&f.contentDocument.documentElement;if(!d)return;const t=R.getAttribute("data-theme");if(t==="dark"||t==="light")d.setAttribute("data-theme",t);else d.removeAttribute("data-theme");}catch(e){}};new MutationObserver(put).observe(R,{attributes:true,attributeFilter:["data-theme"]});const mo=new MutationObserver(()=>{const f=document.getElementById("lapp");if(f&&!f.dataset.th){f.dataset.th=1;f.addEventListener("load",put);put();}});mo.observe(document.body,{childList:true});}</script>
-<script>if("serviceWorker"in navigator){addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));}</script>
+<script>if("serviceWorker"in navigator){addEventListener("load",()=>navigator.serviceWorker.register("sw.js").then(r=>{
+/* r42-2 : une appli rouverte depuis les applis récentes ne recharge pas sa page : on vérifie la version à chaque retour au premier plan */
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")r.update().catch(()=>{})});setInterval(()=>r.update().catch(()=>{}),3600000);}).catch(()=>{}));
+let had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(!had){had=true;return;}if(document.getElementById("vnew"))return;
+const b=document.createElement("button");b.id="vnew";b.type="button";b.textContent="Nouvelle version de Vista+ : toucher pour l\u2019afficher";b.onclick=()=>location.reload();document.body.appendChild(b);});}</script>
+<style>#vnew{position:fixed;left:50%;transform:translateX(-50%);top:calc(10px + env(safe-area-inset-top));z-index:2147483647;min-height:44px;padding:10px 18px;border-radius:999px;border:0;background:#C9A227;color:#0C1618;font:600 14px/1.2 system-ui,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.3);cursor:pointer;max-width:calc(100vw - 24px)}</style>
 </body>
 </html>
