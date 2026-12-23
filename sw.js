@@ -1,6 +1,6 @@
 // Vista+ : fonctionne hors connexion. Changer VERSION à chaque mise à jour du kit.
-const VERSION = "vista-r43-1";
-const FILES = ["./", "index.html", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "icons/maskable-512.png", "icons/apple-touch-icon.png"];
+const VERSION = "vista-r44-1";
+const FILES = ["./", "index.html", "manifest.webmanifest", "icons/icon-192-pile.png", "icons/icon-512-pile.png", "icons/maskable-512-pile.png", "icons/apple-touch-icon-pile.png"];
 self.addEventListener("install", e => {
   // r42-2 : copies prises sur le réseau (cache: "reload"), jamais dans le cache HTTP du navigateur, qui pouvait garder l'ancienne page dix minutes
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES.map(u => new Request(u, {cache: "reload"})))).then(() => self.skipWaiting()));
